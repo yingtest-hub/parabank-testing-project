@@ -1,0 +1,24 @@
+config:
+    name: "ParaBank 注册模块"
+    base_url: "https://parabank.parasoft.com/parabank"
+
+teststeps:
+  -
+    name: "打开注册页面"
+    request:
+        method: GET
+        url: "/register.htm"
+    validate:
+      - eq: ["status_code", 200]
+   
+  
+  -
+    name: "提交注册信息"
+    request:
+        method: POST
+        url: "/register.htm"
+        headers:
+            Content-Type: "application/x-www-form-urlencoded"
+        data: "customer.firstName=Test&customer.lastName=User&customer.address.street=123+Main+St&customer.address.city=Beijing&customer.address.state=Beijing&customer.address.zipCode=100000&customer.phoneNumber=13800000000&customer.ssn=123-45-6789&customer.username=testuser123&customer.password=pass123&repeatedPassword=pass123"
+    validate:
+      - eq: ["status_code", 200]

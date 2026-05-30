@@ -1,0 +1,16 @@
+config:
+    name: "ParaBank 登录模块"
+    base_url: "https://parabank.parasoft.com/parabank"
+
+teststeps:
+  -
+    name: "正常登录"
+    request:
+        method: POST
+        url: "/login.htm"
+        headers:
+            Content-Type: "application/x-www-form-urlencoded"
+        body: "username=john&password=demo"
+        encode: "utf-8"
+    validate:
+      - eq: ["status_code", 200]

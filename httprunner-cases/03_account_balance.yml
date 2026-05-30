@@ -1,0 +1,28 @@
+config:
+    name: "ParaBank 账户查询"
+    base_url: "https://parabank.parasoft.com/parabank"
+
+teststeps:
+  -
+    name: "登录并获取账户列表"
+    request:
+        method: POST
+        url: "/login.htm"
+        headers:
+            Content-Type: "application/x-www-form-urlencoded"
+        data: "username=john&password=demo"
+    validate:
+      - eq: ["status_code", 200]
+    extract:
+      - account_id: "regex:overview\\.jsp\\?accountId=(\\d+)"
+  
+  -
+    name: "查询账户详情"
+    request:
+        method: GET
+        url: "/overview.htm"
+        params:
+            accountId: "$account_id"
+    validate:
+      - eq: ["status_code", 200]
+    
